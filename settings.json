@@ -1,0 +1,75 @@
+{
+  "title": "Sofi's Gazette",
+  "tagline": "A small morning paper, made for one reader",
+  "timezone": "Europe/Vienna",
+  "horoscope_sign": "Aries",
+  "barca_espn_team_id": "83",
+  "sections": {
+    "brain": {
+      "name": "The Brain",
+      "blurb": "New findings in neuroscience and psychology",
+      "feeds": [
+        "https://neurosciencenews.com/feed/",
+        "https://www.sciencedaily.com/rss/mind_brain.xml"
+      ],
+      "count": 2
+    },
+    "world": {
+      "name": "The World",
+      "blurb": "Global affairs, politics and economics",
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "https://feeds.bbci.co.uk/news/business/rss.xml"
+      ],
+      "count": 5
+    },
+    "reading": {
+      "name": "The Reading Room",
+      "blurb": "Essays and letters on literature, psychology, art and philosophy",
+      "feeds": [
+        "https://aeon.co/feed.rss",
+        "https://psyche.co/feed"
+      ],
+      "substacks": [
+        {
+          "name": "Johnathan Bi",
+          "feed": "https://www.johnathanbi.com/feed"
+        },
+        {
+          "name": "From Start to Finish",
+          "feed": "https://hellomaryskinner.substack.com/feed"
+        },
+        {
+          "name": "Neuroscience & Wellness",
+          "feed": "https://neurosciencewellness.substack.com/feed"
+        },
+        {
+          "name": "The Forbidden Files",
+          "feed": "https://ixcarus.substack.com/feed"
+        },
+        {
+          "name": "qalb and quill",
+          "feed": "https://qalbandquill.substack.com/feed"
+        },
+        {
+          "name": "New Material Girl",
+          "feed": "https://www.newmaterialgirl.com/feed"
+        },
+        {
+          "name": "postcards by hasif",
+          "feed": "https://hasifff.substack.com/feed"
+        },
+        {
+          "name": "Science and Philosophy",
+          "feed": "https://scienceandphilosophy.substack.com/feed"
+        },
+        {
+          "name": "Philosophy Vault",
+          "feed": "https://philosophyvault.substack.com/feed"
+        }
+      ],
+      "count": 2,
+      "fresh_days": 10
+    }
+  }
+}

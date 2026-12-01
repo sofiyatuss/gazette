@@ -1,0 +1,38 @@
+name: Daily Gazette
+
+on:
+  schedule:
+    # 04:17 UTC = 05:17 in Vienna in winter, 06:17 in summer
+    - cron: "17 4 * * *"
+  workflow_dispatch: {}   # adds a "Run workflow" button for a fresh edition right now
+
+permissions:
+  contents: write         # lets the job save the new edition
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build today's edition (and email the ebook if email secrets are set)
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          KINDLE_EMAIL: ${{ secrets.KINDLE_EMAIL }}
+        run: python build.py --send
+      - name: Convert EVALUATE for the Kindle
+        run: |
+          if [ -f evaluate-source.html ]; then
+            npm install --no-save --silent typescript acorn
+            node kindleize-evaluate.js evaluate-source.html evaluate.html
+          fi
+      - name: Publish
+        run: |
+          git config user.name "gazette-bot"
+          git config user.email "gazette-bot@users.noreply.github.com"
+          for f in edition.json edition.js seen.json evaluate.html; do [ -f "$f" ] && git add "$f"; done
+          git commit -m "Edition $(date -u +%F)" || echo "No changes"
+          git push

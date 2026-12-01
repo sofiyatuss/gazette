@@ -438,7 +438,7 @@
     }
     on("go-feather", function () { show("feather"); });
     on("go-bird", function () { show("bird"); });
-    on("go-evaluate", function () { window.location.href = "evaluate/index.html"; });
+    on("go-evaluate", function () { window.location.href = "evaluate.html"; });
     on("refresh", function () { refresh(); });
   }
 
