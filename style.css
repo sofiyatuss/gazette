@@ -1,0 +1,98 @@
+/* Built for e-ink: black on white, no animation, big tap targets.
+   body font-size is set in pixels by app.js from the screen width, everything else uses em. */
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+body { font-family: Georgia, "Bookerly", "Caecilia", serif; line-height: 1.4; -webkit-text-size-adjust: none; }
+#app { padding: 0.6em 0.9em; }
+button { font-family: inherit; font-size: 1em; color: #000; background: #fff; border: 2px solid #000;
+         border-radius: 0.3em; padding: 0.45em 0.8em; margin: 0; }
+button.solid { background: #000; color: #fff; }
+button.plain { border: none; padding: 0.45em 0.2em; text-decoration: underline; }
+.hidden { display: none; }
+
+/* front page */
+.masthead { text-align: center; padding-top: 0.3em; }
+.edition { font-size: 0.7em; letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
+.title { font-size: 1.9em; font-weight: bold; margin: 0.08em 0; letter-spacing: 0.01em; }
+.tagline { font-style: italic; font-size: 0.85em; margin: 0; }
+.double { border-top: 4px double #000; margin: 0.5em 0 0.3em 0; }
+.status { text-align: center; font-size: 0.75em; margin: 0.2em 0 0.5em 0; }
+.status button.plain { font-size: 1em; padding: 0.2em 0.1em; font-weight: bold; }
+.status b { text-transform: uppercase; letter-spacing: 0.06em; }
+.label { font-size: 0.7em; letter-spacing: 0.16em; text-transform: uppercase; font-weight: bold; margin: 0.8em 0 0.2em 0; }
+.toc { border-top: 1px solid #000; }
+.tocrow { border-bottom: 1px solid #000; padding: 0.38em 0.1em; }
+.tocrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tocrow .n { font-weight: bold; font-size: 1.05em; display: inline; }
+.tocrow .h { font-style: italic; font-size: 0.82em; display: inline; margin-left: 0.4em; }
+.tocrow .go { float: right; font-size: 1.1em; }
+.tiles { width: 100%; margin-top: 0.7em; border-collapse: separate; border-spacing: 0; }
+.tiles td { vertical-align: top; width: 50%; }
+.tiles td.l { padding-right: 0.3em; }
+.tiles td.r { padding-left: 0.3em; }
+.tile { border: 2px solid #000; border-radius: 0.3em; padding: 0.45em 0.55em; overflow: hidden; min-height: 4.6em; }
+.tile .n { font-weight: bold; font-size: 1.1em; }
+.tile .d { font-size: 0.85em; }
+.tile .sprite { float: right; margin-left: 0.3em; }
+.tile.evaluate { min-height: 0; margin-top: 0.6em; padding: 0.4em 0.55em; }
+.tile.evaluate .d { font-size: 0.85em; margin-left: 0.4em; }
+.footer { text-align: center; margin-top: 0.6em; }
+
+/* reader */
+.bar { overflow: hidden; border-bottom: 2px solid #000; padding-bottom: 0.3em; }
+.bar .back { float: left; }
+.bar .where { float: right; font-size: 0.8em; padding-top: 0.6em; }
+.pager { overflow: hidden; position: relative; }
+.pager-inner { position: relative; }
+.kicker { font-size: 1.5em; font-weight: bold; margin: 0.4em 0 0 0; }
+.blurb { font-style: italic; font-size: 0.8em; margin: 0 0 0.4em 0; border-bottom: 2px solid #000; padding-bottom: 0.4em; }
+.pager h2 { font-size: 1.25em; line-height: 1.2; margin: 0.6em 0 0.15em 0; }
+.byline { font-size: 0.7em; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.6em 0; }
+.pager p { margin: 0 0 0.6em 0; text-align: justify; }
+.pager p.brief { text-align: left; }
+.pager p.verse { text-align: left; }
+.src { font-size: 0.7em; letter-spacing: 0.08em; text-transform: uppercase; }
+.fact-value { font-size: 1.25em; font-weight: bold; margin: 0.1em 0; }
+.fact-meta { font-size: 0.75em; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6em; }
+.sep { border-top: 1px solid #000; margin: 1em 25%; }
+.end { text-align: center; font-style: italic; margin-top: 1.2em; }
+.nav { overflow: hidden; border-top: 2px solid #000; padding-top: 0.35em; }
+.nav .prev { float: left; }
+.nav .next { float: right; }
+.nav .count { text-align: center; padding-top: 0.55em; font-size: 0.85em; }
+
+/* feather */
+.ftitle { text-align: center; font-size: 1.5em; font-weight: bold; margin: 0.3em 0 0 0; }
+.fsub { text-align: center; font-size: 0.8em; font-style: italic; margin: 0 0 0.5em 0; }
+table.grid { margin: 0 auto; border-collapse: separate; border-spacing: 0.25em; }
+table.grid td { width: 1.6em; height: 1.6em; border: 2px solid #000; text-align: center; vertical-align: middle;
+                font-size: 1.15em; font-weight: bold; text-transform: uppercase; }
+td.hit { background: #000; color: #fff; }
+td.near { background: #fff; color: #000; border-style: dashed; border-width: 3px; text-decoration: underline; }
+td.miss { background: #ccc; color: #000; border-color: #ccc; }
+.legend { text-align: center; font-size: 0.7em; margin: 0.4em 0; }
+.msg { text-align: center; min-height: 1.3em; font-size: 0.9em; margin: 0.15em 0; }
+.kb { margin-top: 0.4em; }
+.kbrow { text-align: center; margin-bottom: 0.3em; white-space: nowrap; }
+.key { display: inline-block; min-width: 1.45em; padding: 0.42em 0.12em; margin: 0 0.06em; border: 2px solid #000;
+       border-radius: 0.2em; text-align: center; font-weight: bold; text-transform: uppercase; font-size: 0.95em; }
+.key.wide { min-width: 3em; font-size: 0.75em; padding: 0.75em 0.2em; }
+.key.hit { background: #000; color: #fff; }
+.key.near { border-style: dashed; text-decoration: underline; }
+.key.miss { background: #ccc; border-color: #ccc; color: #555; }
+
+/* bird */
+.birdname { text-align: center; font-size: 1.7em; font-weight: bold; margin: 0.1em 0 0 0; }
+.birdsub { text-align: center; font-style: italic; font-size: 0.8em; margin: 0; }
+.bigsprite { text-align: center; margin: 0.5em 0; }
+table.px { border-collapse: collapse; margin: 0 auto; }
+table.px td { padding: 0; }
+.stats { width: 100%; border-collapse: collapse; margin: 0.3em 0; }
+.stats td { border-top: 1px solid #000; border-bottom: 1px solid #000; text-align: center; padding: 0.35em 0.1em; width: 33%; }
+.stats .k { font-size: 0.65em; letter-spacing: 0.12em; text-transform: uppercase; }
+.stats .v { font-weight: bold; }
+.actions { text-align: center; margin: 0.6em 0; }
+.actions button { margin: 0 0.15em 0.3em 0.15em; }
+.berries { text-align: center; font-size: 0.9em; }
+.diary p { margin: 0 0 0.35em 0; font-size: 0.9em; }
+.diary .dd { font-size: 0.7em; letter-spacing: 0.08em; text-transform: uppercase; }
+input.name { font-family: inherit; font-size: 1.2em; border: 2px solid #000; padding: 0.3em; width: 60%; text-align: center; }

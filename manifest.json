@@ -1,0 +1,13 @@
+{
+  "minVersion": 2,
+  "manifestVersion": 2,
+  "appVersion": "v1.0.0",
+  "waf": true,
+  "id": "com.sofi.gazette",
+  "name": "Sofi's Gazette",
+  "author": "Sofi",
+  "description": "A small morning paper, with Feather and a bird to look after",
+  "repo": "",
+  "icon": "icon.png",
+  "entrypoint": "index.html"
+}
