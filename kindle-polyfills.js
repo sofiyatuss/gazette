@@ -68,4 +68,21 @@
   if (!Number.isInteger) { Number.isInteger = function (x) { return typeof x === "number" && isFinite(x) && Math.floor(x) === x; }; }
   if (!Math.trunc) { Math.trunc = function (x) { return x < 0 ? Math.ceil(x) : Math.floor(x); }; }
   if (!Math.sign) { Math.sign = function (x) { return x > 0 ? 1 : x < 0 ? -1 : +x; }; }
+
+  // Older engines can't work out the height of an SVG that is only given a width.
+  // Every half second, give such pictures the height their viewBox implies (does nothing on modern browsers).
+  function fixSvgs() {
+    var svgs = document.getElementsByTagName("svg");
+    for (var i = 0; i < svgs.length; i++) {
+      var el = svgs[i], vb = el.getAttribute("viewBox");
+      if (!vb || el.getAttribute("height")) { continue; }
+      var p = vb.split(/[\s,]+/), w = el.clientWidth || (el.parentNode && el.parentNode.clientWidth) || 0;
+      if (!w || !+p[2]) { continue; }
+      var want = Math.round(w * (+p[3]) / (+p[2]));
+      var have = el.getBoundingClientRect ? el.getBoundingClientRect().height : 0;
+      if (Math.abs(have - want) > 2) { el.style.height = want + "px"; }
+    }
+  }
+  setInterval(fixSvgs, 500);
 })();
+

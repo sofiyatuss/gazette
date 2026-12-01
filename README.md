@@ -22,7 +22,7 @@ Every morning around 5:15 (Vienna time), GitHub gathers the news and saves it as
 ## 2. The Kindle (Mac, once)
 
 1. Plug in the Kindle and copy this whole folder (named **`com.sofi.gazette`**) into the **`apps`** folder on the Kindle, next to WinterBreak.
-2. Also copy **`Update Gazette.sh`** into the Kindle's **`documents`** folder.
+2. Also copy **`Update Gazette.sh`** and **`Sofis Gazette.sh`** into the Kindle's **`documents`** folder. *Sofi's Gazette* (with Plop as its cover) appears in your library and opens the app launcher in one tap.
 3. Eject. On the Kindle, tap the cart (Kindle Store) → Mesquito → ⋮ → Home to reload → **Sofi's Gazette**.
 
 **Updating later:** tap **Update Gazette** in your Kindle library while on wifi. No computer needed.
@@ -63,3 +63,4 @@ Add these repository secrets (**Settings → Secrets and variables → Actions**
 | `kindleize-evaluate.js`, `kindle-polyfills.js` | converts EVALUATE for the Kindle |
 | `daily.yml` | the daily job (copy it to `.github/workflows/daily.yml`) |
 | `Update Gazette.sh` | the Kindle updater (goes in `documents`) |
+| `Sofis Gazette.sh` | one-tap shortcut on the Kindle home screen (goes in `documents`) |

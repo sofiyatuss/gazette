@@ -100,7 +100,19 @@ function resolveVars(css) {
 
 // Adds fallbacks in front of modern declarations, so older engines keep something sensible.
 function fallbacks(css) {
-  return css.replace(/\{([^{}]*)\}/g, (whole, body) => {
+  return css.replace(/([^{}]*)\{([^{}]*)\}/g, (whole, selector, body) => {
+    const sel = selector.trim();
+    const extra = [];
+    const isColumn = /flex-direction\s*:\s*column/.test(body);
+    const gapM = body.match(/(?:^|;)\s*(?:row-)?gap\s*:\s*([\d.]+(?:px|rem|em))/);
+    const isGrid = /display\s*:\s*(inline-)?grid/.test(body);
+    const isFlex = /display\s*:\s*(inline-)?flex/.test(body);
+    // older engines ignore "gap": give the children a margin instead
+    if (gapM && sel && !sel.startsWith("@") && (isGrid || isFlex)) {
+      const parts = sel.split(",").map(x => x.trim() + " > *").join(", ");
+      if (isGrid || isColumn) extra.push(`${parts} { margin-bottom: ${gapM[1]}; }`);
+      else extra.push(`${parts} { margin-right: 6px; margin-bottom: 6px; }`);
+    }
     const decls = body.split(";");
     const wraps = /flex-wrap\s*:\s*wrap/.test(body);
     const out = [];
@@ -109,9 +121,11 @@ function fallbacks(css) {
       if (!m) { out.push(d); continue; }
       const prop = m[1], val = m[2];
       if (prop === "display" && /^(inline-)?flex\b/.test(val)) {
-        if (!wraps) out.push(` display:-webkit-${val.startsWith("inline") ? "inline-box" : "box"}`);
+        if (isColumn) out.push(" display:block", " width:100%");   // a column is just stacking: plain blocks do that
+        else if (!wraps) out.push(` display:-webkit-${val.startsWith("inline") ? "inline-box" : "box"}`);
         out.push(` display:-webkit-${val}`);
       }
+      if (prop === "display" && /^(inline-)?grid\b/.test(val)) out.push(" display:block");
       if (prop === "flex-direction" && /column/.test(val)) out.push(" -webkit-box-orient:vertical");
       if (prop === "align-items") {
         const map = { center: "center", "flex-start": "start", start: "start", "flex-end": "end", end: "end", stretch: "stretch", baseline: "baseline" };
@@ -145,7 +159,7 @@ function fallbacks(css) {
       if (/calc\(/.test(val)) out.push(` ${prop}:${val.replace(/calc\(/g, "-webkit-calc(")}`);
       out.push(d);
     }
-    return "{" + out.join(";") + "}";
+    return selector + "{" + out.join(";") + "}" + (extra.length ? "\n" + extra.join("\n") : "");
   });
 }
 
@@ -158,6 +172,7 @@ html, body { background: #fff !important; background-image: none !important; }
 .stage { padding: 8px !important; min-height: 0 !important; }
 body, button, input, select, textarea { font-family: Georgia, "Bookerly", serif; }
 svg { shape-rendering: crispEdges; }
+.scene-box .scene { display: block; width: 100%; }
 #gz-back { position: fixed; top: 6px; left: 6px; z-index: 9999; background: #000; color: #fff;
   font: bold 16px Georgia, serif; padding: 8px 12px; border: 0; text-decoration: none; }
 .stage { padding-top: 48px !important; }
