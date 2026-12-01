@@ -24,9 +24,10 @@ jobs:
           KINDLE_EMAIL: ${{ secrets.KINDLE_EMAIL }}
         run: python build.py --send
       - name: Convert EVALUATE for the Kindle
-        run: |
+        continue-on-error: true
+        run: | 
           if [ -f evaluate-source.html ]; then
-            npm install --no-save --silent typescript acorn
+            npm install --no-save --silent typescript@6 acorn@8
             node kindleize-evaluate.js evaluate-source.html evaluate.html
           fi
       - name: Publish
